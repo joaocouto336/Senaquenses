@@ -1,0 +1,123 @@
+import java.util.Scanner;
+
+public class Main{
+
+    // 1. Definir o tamanho do vetor
+    public static int definirTamanho(Scanner scanner) {
+        System.out.print("Digite o tamanho do vetor: ");
+        return scanner.nextInt();
+    }
+
+    // 2. Instanciar e preencher o vetor
+    public static int[] preencherVetor(Scanner scanner, int tamanho) {
+        int[] vetor = new int[tamanho];
+
+        System.out.println("\n--- Preenchimento do Vetor ---");
+
+        for (int i = 0; i < tamanho; i++) {
+            System.out.print("Digite o valor para a posição " + i + ": ");
+            vetor[i] = scanner.nextInt();
+        }
+
+        return vetor;
+    }
+
+    // 3. Imprimir o vetor
+    public static void imprimirVetor(int[] vetor) {
+        System.out.print("\nVetor impresso: [ ");
+
+        for (int i = 0; i < vetor.length; i++) {
+            System.out.print(vetor[i]);
+
+            if (i < vetor.length - 1) {
+                System.out.print(", ");
+            }
+        }
+
+        System.out.println(" ]");
+    }
+
+    // 4. Somar os elementos do vetor
+    public static int somarElementos(int[] vetor) {
+        int soma = 0;
+
+        for (int i = 0; i < vetor.length; i++) {
+            soma += vetor[i];
+        }
+
+        return soma;
+    }
+
+    // 5. Encontrar o maior elemento
+    public static int encontrarMaior(int[] vetor) {
+        int maior = vetor[0];
+
+        for (int i = 1; i < vetor.length; i++) {
+            if (vetor[i] > maior) {
+                maior = vetor[i];
+            }
+        }
+
+        return maior;
+    }
+
+    // 6. Encontrar o menor elemento
+    public static int encontrarMenor(int[] vetor) {
+        int menor = vetor[0];
+
+        for (int i = 1; i < vetor.length; i++) {
+            if (vetor[i] < menor) {
+                menor = vetor[i];
+            }
+        }
+
+        return menor;
+    }
+
+    // 7. Imprimir o vetor indicando o maior e o menor
+    public static void imprimirMaiorMenor(int[] vetor, int maior, int menor) {
+
+        System.out.println("\n--- Vetor e seus elementos ---");
+
+        for (int i = 0; i < vetor.length; i++) {
+            System.out.print("vetor[" + i + "]: " + vetor[i]);
+
+            if (vetor[i] == menor) {
+                System.out.print(" <-- menor");
+            }
+
+            if (vetor[i] == maior) {
+                System.out.print(" <-- maior");
+            }
+
+            System.out.println();
+        }
+    }
+
+    // 8. Função principal
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        int tamanho = definirTamanho(scanner);
+
+        if (tamanho <= 0) {
+            System.out.println("O tamanho deve ser maior que zero.");
+        } else {
+            int[] vetor = preencherVetor(scanner, tamanho);
+
+            imprimirVetor(vetor);
+
+            int soma = somarElementos(vetor);
+            int maior = encontrarMaior(vetor);
+            int menor = encontrarMenor(vetor);
+
+            imprimirMaiorMenor(vetor, maior, menor);
+
+            System.out.println("\nSoma dos elementos: " + soma);
+            System.out.println("Maior elemento: " + maior);
+            System.out.println("Menor elemento: " + menor);
+        }
+
+        scanner.close();
+    }
+}

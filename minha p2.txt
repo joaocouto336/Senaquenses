@@ -1,0 +1,122 @@
+public static void listarContatosPorCliente(Scanner scanner, String[][] contatos, String[][] clientes) {
+        listarClientesTabela(clientes);
+        if (clientes.length == 0) {
+            return;
+        }
+
+        System.out.print("Codigo do cliente: ");
+        int codigoCliente = lerInteiro(scanner);
+        int posicao = buscarClientePorCodigo(clientes, codigoCliente);
+
+        if (posicao == -1) {
+            System.out.println("Cliente nao encontrado.");
+            return;
+        }
+
+        System.out.println("\nContatos de " + clientes[posicao][1] + ":");
+        System.out.printf("%-8s | %-8s | %-20s | %-12s | %-25s | %-8s%n",
+                "CodCont", "CodCli", "Nome Cliente", "Tipo", "Valor", "Status");
+        System.out.println("-----------------------------------------------------------------------------------------------");
+
+        boolean encontrou = false;
+        for (int i = 0; i < contatos.length; i++) {
+            if (contatos[i][4].equals("ATIVO") && Integer.parseInt(contatos[i][1]) == codigoCliente) {
+                System.out.printf("%-8s | %-8s | %-20s | %-12s | %-25s | %-8s%n",
+                        contatos[i][0], contatos[i][1], clientes[posicao][1],
+                        contatos[i][2], contatos[i][3], contatos[i][4]);
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Este cliente ainda nao possui contatos.");
+        }
+    }
+
+    public static String[][] alterarContato(Scanner scanner, String[][] contatos) {
+        if (contatos.length == 0) {
+            System.out.println("Nenhum contato cadastrado.");
+            return contatos;
+        }
+
+        System.out.println("\n--- Contatos cadastrados ---");
+        for (int i = 0; i < contatos.length; i++) {
+            System.out.printf("Codigo: %s | Cliente: %s | Tipo: %s | Valor: %s | Status: %s%n",
+                    contatos[i][0], contatos[i][1], contatos[i][2], contatos[i][3], contatos[i][4]);
+        }
+        System.out.print("Codigo do contato que deseja alterar: ");
+        int codigo = lerInteiro(scanner);
+        int posicao = buscarContatoPorCodigo(contatos, codigo);
+
+        if (posicao == -1) {
+            System.out.println("Contato nao encontrado.");
+            return contatos;
+        }
+
+        System.out.println("Contato: " + contatos[posicao][2] + " - " + contatos[posicao][3]);
+        System.out.print("Deseja alterar? (S/N): ");
+        String confirma = scanner.nextLine();
+
+        if (confirma.equalsIgnoreCase("S")) {
+            System.out.print("Novo tipo: ");
+            contatos[posicao][2] = scanner.nextLine();
+            System.out.print("Novo valor: ");
+            contatos[posicao][3] = scanner.nextLine();
+            contatos[posicao][4] = "ATIVO";
+            System.out.println("Contato alterado.");
+        } else {
+            System.out.println("Alteracao cancelada.");
+        }
+        return contatos;
+    }
+
+    public static String[][] apagarContato(Scanner scanner, String[][] contatos) {
+        if (contatos.length == 0) {
+            System.out.println("Nenhum contato cadastrado.");
+            return contatos;
+        }
+
+        System.out.println("\n--- Contatos cadastrados ---");
+        for (int i = 0; i < contatos.length; i++) {
+            System.out.printf("Codigo: %s | Cliente: %s | Tipo: %s | Valor: %s | Status: %s%n",
+                    contatos[i][0], contatos[i][1], contatos[i][2], contatos[i][3], contatos[i][4]);
+        }
+
+        System.out.print("Codigo do contato que deseja apagar: ");
+        int codigo = lerInteiro(scanner);
+        int posicao = buscarContatoPorCodigo(contatos, codigo);
+
+        if (posicao == -1) {
+            System.out.println("Contato nao encontrado.");
+            return contatos;
+        }
+
+        System.out.print("Confirma exclusao? (S/N): ");
+        String confirma = scanner.nextLine();
+
+        if (!confirma.equalsIgnoreCase("S")) {
+            System.out.println("Exclusao cancelada.");
+            return contatos;
+        }
+
+        String[][] novaMatriz = new String[contatos.length - 1][5];
+        int destino = 0;
+        for (int i = 0; i < contatos.length; i++) {
+            if (i != posicao) {
+                copiarLinha(contatos[i], novaMatriz[destino]);
+                destino++;
+            }
+        }
+
+        System.out.println("Contato excluido.");
+        return novaMatriz;
+    }
+
+    public static int buscarContatoPorCodigo(String[][] contatos, int codigo) {
+        for (int i = 0; i < contatos.length; i++) {
+            if (contatos[i][4].equals("ATIVO") && Integer.parseInt(contatos[i][0]) == codigo) {
+                return i;
+            }
+        }
+        return -1;
+    }
